@@ -1,0 +1,509 @@
+
+// ===============================
+// HAPPY NEW YEAR 2027 COUNTDOWN
+// ===============================
+
+const targetDate = new Date(2027, 0, 1, 0, 0, 0).getTime();
+
+function updateCountdown() {
+
+    const now = new Date().getTime();
+    const difference = targetDate - now;
+
+    if (difference <= 0) {
+
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+
+        document.getElementById("countdownMessage").textContent =
+            "🎉 HAPPY NEW YEAR 2027! 🎉";
+
+        return;
+    }
+
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((difference / (1000 * 60)) % 60);
+    const seconds = Math.floor((difference / 1000) % 60);
+
+    document.getElementById("days").textContent = days;
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+
+// ===============================
+// GOLDEN FLOATING PARTICLES
+// ===============================
+
+const particleContainer = document.createElement("div");
+
+particleContainer.className = "particles";
+
+document.body.appendChild(particleContainer);
+
+for (let i = 0; i < 60; i++) {
+
+    const particle = document.createElement("span");
+
+    particle.classList.add("particle");
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.top = Math.random() * 100 + "%";
+
+    particle.style.animationDelay =
+        Math.random() * 4 + "s";
+
+    particle.style.animationDuration =
+        (2 + Math.random() * 4) + "s";
+
+    particleContainer.appendChild(particle);
+}
+
+// ===============================
+// SHARE WEBSITE
+// ===============================
+
+const shareBtn = document.getElementById("shareBtn");
+
+shareBtn.addEventListener("click", async () => {
+
+    const shareData = {
+
+        title: "Happy New Year 2027",
+
+        text: "Wishing you a wonderful Happy New Year 2027! ✨",
+
+        url: window.location.href
+
+    };
+
+    try {
+
+        if (navigator.share) {
+
+            await navigator.share(shareData);
+
+        } else {
+
+            await navigator.clipboard.writeText(
+                shareData.text + "\n" + shareData.url
+            );
+
+            alert("Website link copied!");
+
+        }
+
+    } catch (error) {
+
+        console.log("Sharing cancelled or unavailable.");
+
+    }
+
+});
+
+// GOLDEN FIREWORKS ANIMATION
+(() => {
+    const canvas = document.getElementById("fireworksCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let fireworks = [];
+    let particles = [];
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    class Firework {
+        constructor() {
+            this.x = Math.random() * canvas.width;
+            this.y = canvas.height;
+            this.targetY = Math.random() * canvas.height * 0.5;
+            this.speed = 5;
+        }
+
+        update() {
+            this.y -= this.speed;
+
+            if (this.y <= this.targetY) {
+                this.explode();
+                return false;
+            }
+            return true;
+        }
+
+        explode() {
+            for (let i = 0; i < 90; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 4 + 1;
+
+               const colors = [
+    "#FFD700",
+    "#FF1744",
+    "#00BFFF",
+    "#39FF14",
+    "#FF00FF",
+    "#FF69B4",
+    "#00FFFF",
+    "#FF8C00",
+    "#FFFFFF"
+];
+
+particles.push({
+    x: this.x,
+    y: this.y,
+    vx: Math.cos(angle) * speed,
+    vy: Math.sin(angle) * speed,
+    life: 60,
+    size: Math.random() * 3 + 1,
+    color: colors[Math.floor(Math.random() * colors.length)]
+});
+            }
+        }
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        fireworks = fireworks.filter(firework => firework.update());
+
+        particles = particles.filter(p => p.life > 0);
+
+        particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.025;
+            p.life--;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.globalAlpha = p.life / 60;
+            ctx.fillStyle = p.color;
+            ctx.globalAlpha = 1;
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = "#FFD700";
+            ctx.fill();
+        });
+
+        requestAnimationFrame(animate);
+    }
+
+    // Multiple Fireworks Launch
+setInterval(() => {
+    const count = Math.floor(Math.random() * 3) + 3;
+
+    for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+            fireworks.push(new Firework());
+        }, i * 250);
+    }
+}, 700);
+
+    animate();
+})();
+
+// SURPRISE NEW YEAR POPUP - FIXED
+document.addEventListener("DOMContentLoaded", function () {
+
+    const surpriseBtn = document.getElementById("surpriseBtn");
+    const surprisePopup = document.getElementById("surprisePopup");
+    const closeSurprise = document.getElementById("closeSurprise");
+
+    if (!surpriseBtn || !surprisePopup || !closeSurprise) {
+        console.error("Surprise Popup HTML elements not found!");
+        return;
+    }
+
+    surpriseBtn.addEventListener("click", function () {
+        surprisePopup.style.display = "flex";
+    });
+
+    closeSurprise.addEventListener("click", function () {
+        surprisePopup.style.display = "none";
+    });
+
+    surprisePopup.addEventListener("click", function (event) {
+        if (event.target === surprisePopup) {
+            surprisePopup.style.display = "none";
+        }
+    });
+
+});
+
+// PERSONAL NEW YEAR GREETING
+document.addEventListener("DOMContentLoaded", function () {
+
+    const wishBtn = document.getElementById("wishBtn");
+    const visitorName = document.getElementById("visitorName");
+    const personalGreeting = document.getElementById("personalGreeting");
+
+    if (!wishBtn || !visitorName || !personalGreeting) return;
+
+    wishBtn.addEventListener("click", function () {
+
+        const name = visitorName.value.trim();
+
+        if (name === "") {
+            personalGreeting.textContent = "Please enter your name! 😊";
+            return;
+        }
+
+        personalGreeting.textContent =
+            "🎉 Happy New Year 2027, " + name + "! 🎉";
+
+    });
+
+});
+
+// ===============================
+// NEW YEAR GREETING MAKER - PNG
+// ===============================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const createBtn = document.getElementById("createCardBtn");
+    const senderInput = document.getElementById("senderName");
+    const receiverInput = document.getElementById("receiverName");
+    const preview = document.getElementById("cardPreview");
+    const card = document.querySelector(".wish-card");
+    const downloadBtn = document.getElementById("downloadCardBtn");
+    const whatsappBtn = document.getElementById("whatsappCardBtn");
+
+    if (!createBtn || !card || !downloadBtn || !whatsappBtn) return;
+
+    let cardBlob = null;
+
+    // PNG IMAGE CREATE
+    async function generatePNG() {
+
+        if (typeof html2canvas === "undefined") {
+            alert("Image library not loaded. Please refresh the website.");
+            return null;
+        }
+
+        const canvas = await html2canvas(card, {
+            scale: 3,
+            backgroundColor: "#080604",
+            useCORS: true
+        });
+
+        return new Promise(resolve => {
+            canvas.toBlob(blob => resolve(blob), "image/png");
+        });
+    }
+
+    // CREATE GREETING
+    createBtn.addEventListener("click", async function () {
+
+        const sender = senderInput.value.trim();
+        const receiver = receiverInput.value.trim();
+
+        if (!sender || !receiver) {
+            alert("Please enter both names!");
+            return;
+        }
+
+        document.getElementById("wishSender").textContent = sender;
+        document.getElementById("wishReceiver").textContent =
+            "Dear " + receiver + ",";
+
+        preview.style.display = "block";
+
+        preview.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+        createBtn.disabled = true;
+        createBtn.textContent = "Creating PNG...";
+
+        try {
+            cardBlob = await generatePNG();
+
+            if (!cardBlob) {
+                alert("PNG could not be created!");
+            } else {
+                alert("Your New Year PNG Card is Ready! 🎉");
+            }
+
+        } catch (error) {
+            console.error(error);
+            alert("Unable to create PNG card!");
+        }
+
+        createBtn.disabled = false;
+        createBtn.textContent = "✨ Create New Year Wish";
+    });
+
+    // DOWNLOAD PNG
+    downloadBtn.addEventListener("click", async function () {
+
+        try {
+            if (!cardBlob) {
+                cardBlob = await generatePNG();
+            }
+
+            if (!cardBlob) return;
+
+            const imageURL = URL.createObjectURL(cardBlob);
+            const link = document.createElement("a");
+
+            link.href = imageURL;
+            link.download = "Happy-New-Year-2027.png";
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            setTimeout(() => URL.revokeObjectURL(imageURL), 2000);
+
+        } catch (error) {
+            console.error(error);
+            alert("PNG download failed!");
+        }
+    });
+
+    // SHARE ACTUAL PNG ON WHATSAPP
+    whatsappBtn.addEventListener("click", async function () {
+
+        try {
+            if (!cardBlob) {
+                alert("Please create your greeting card first!");
+                return;
+            }
+
+            const imageFile = new File(
+                [cardBlob],
+                "Happy-New-Year-2027.png",
+                { type: "image/png" }
+            );
+
+            if (navigator.canShare &&
+                navigator.canShare({ files: [imageFile] })) {
+
+                await navigator.share({
+                    files: [imageFile],
+                    title: "Happy New Year 2027",
+                    text: "🎉 Happy New Year 2027! 🎉"
+                });
+
+            } else {
+
+                // Browser does not support image sharing
+                const imageURL = URL.createObjectURL(cardBlob);
+                const link = document.createElement("a");
+
+                link.href = imageURL;
+                link.download = "Happy-New-Year-2027.png";
+                link.click();
+
+                setTimeout(() => URL.revokeObjectURL(imageURL), 2000);
+
+                const message = "🎉 Happy New Year 2027! 🎉";
+
+                window.open(
+                    "https://wa.me/?text=" + encodeURIComponent(message),
+                    "_blank"
+                );
+
+                alert("PNG downloaded! Attach this photo in WhatsApp.");
+            }
+
+        } catch (error) {
+            if (error.name !== "AbortError") {
+                console.error(error);
+                alert("WhatsApp sharing failed. Please download the PNG.");
+            }
+        }
+    });
+
+});
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const music = document.getElementById("celebrationMusic");
+    const musicBtn = document.getElementById("musicBtn");
+
+    if (!music || !musicBtn) return;
+
+    music.volume = 0.7;
+
+    // Website खुलने पर music शुरू करने की कोशिश
+    music.play()
+        .then(() => {
+            musicBtn.textContent = "⏸ Pause Music";
+        })
+        .catch(() => {
+            musicBtn.textContent = "🎵 Start Music";
+        });
+
+    // Button से Music Start / Stop
+    musicBtn.addEventListener("click", async function () {
+        if (music.paused) {
+            try {
+                await music.play();
+                musicBtn.textContent = "⏸ Pause Music";
+            } catch (error) {
+                musicBtn.textContent = "🎵 Start Music";
+            }
+        } else {
+            music.pause();
+            musicBtn.textContent = "🎵 Play Music";
+
+        }
+    });
+
+});
+
+// MUSIC + FIREWORKS SOUND CONTROL
+document.addEventListener("DOMContentLoaded", function () {
+
+    const fireworksSound = document.getElementById("celebrationMusic");
+    const song = document.getElementById("celebrationSong");
+    const musicBtn = document.getElementById("musicBtn");
+
+    if (!musicBtn || !song || !fireworksSound) return;
+
+    song.volume = 0.65;
+    fireworksSound.volume = 0.35;
+
+    musicBtn.addEventListener("click", async function () {
+
+        if (song.paused) {
+            try {
+                await Promise.all([
+                    song.play(),
+                    fireworksSound.play()
+                ]);
+
+                musicBtn.textContent = "⏸ Pause Music";
+
+            } catch (error) {
+                console.log("Audio could not start:", error);
+            }
+
+        } else {
+            song.pause();
+            fireworksSound.pause();
+            musicBtn.textContent = "🎵 Play Music";
+        }
+
+    });
+
+});
