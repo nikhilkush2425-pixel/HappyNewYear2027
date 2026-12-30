@@ -1,13 +1,104 @@
 
-// ===============================
-// HAPPY NEW YEAR 2027 COUNTDOWN
-// ===============================
+ // ===============================
+ // HAPPY NEW YEAR 2027
+ // LANGUAGE SETTINGS
+ // ===============================
 
 const targetDate = new Date(2027, 0, 1, 0, 0, 0).getTime();
 
+let currentLanguage = localStorage.getItem("siteLanguage") || "en";
+let currentReceiver = "";
+let currentSender = "";
+let cardBlob = null;
+
+function applyLanguage(language) {
+
+    currentLanguage = language;
+    localStorage.setItem("siteLanguage", language);
+
+    document.documentElement.lang = language;
+
+    // Change all website text
+    document.querySelectorAll("[data-en][data-hi]").forEach(element => {
+        element.textContent = language === "hi"
+            ? element.dataset.hi
+            : element.dataset.en;
+    });
+
+    // Change input placeholders
+    document.querySelectorAll(
+        "[data-en-placeholder][data-hi-placeholder]"
+    ).forEach(element => {
+        element.placeholder = language === "hi"
+            ? element.dataset.hiPlaceholder
+            : element.dataset.enPlaceholder;
+    });
+
+    // Language button
+    const languageBtn = document.getElementById("languageBtn");
+
+    if (languageBtn) {
+        languageBtn.textContent = language === "en" ? "हिंदी" : "English";
+    }
+
+    // Greeting card names
+    const wishReceiver = document.getElementById("wishReceiver");
+    const wishSender = document.getElementById("wishSender");
+
+    if (wishReceiver && currentReceiver) {
+        wishReceiver.textContent = language === "hi"
+            ? "प्रिय " + currentReceiver + ","
+            : "Dear " + currentReceiver + ",";
+    }
+
+    if (wishSender && currentSender) {
+        wishSender.textContent = currentSender;
+    }
+
+    // Personal greeting
+    const visitorName = document.getElementById("visitorName");
+    const personalGreeting = document.getElementById("personalGreeting");
+
+    if (visitorName && personalGreeting && visitorName.value.trim()) {
+        personalGreeting.textContent = language === "hi"
+            ? "🎉 नववर्ष २०२७ की शुभकामनाएँ, " + visitorName.value.trim() + "! 🎉"
+            : "🎉 Happy New Year 2027, " + visitorName.value.trim() + "! 🎉";
+    }
+
+    // Countdown finished message
+    if (targetDate <= Date.now()) {
+        const message = document.getElementById("countdownMessage");
+
+        if (message) {
+            message.textContent = language === "hi"
+                ? "🎉 नववर्ष २०२७ की हार्दिक शुभकामनाएँ! 🎉"
+                : "🎉 HAPPY NEW YEAR 2027! 🎉";
+        }
+    }
+
+    updateMusicButton();
+
+    // Old PNG will be regenerated in selected language
+    cardBlob = null;
+}
+
+// Language button
+const languageBtn = document.getElementById("languageBtn");
+
+if (languageBtn) {
+    languageBtn.addEventListener("click", function () {
+        applyLanguage(currentLanguage === "en" ? "hi" : "en");
+    });
+}
+
+
+// ===============================
+// COUNTDOWN
+// ===============================
+
 function updateCountdown() {
 
-    const now = new Date().getTime();
+    const now = Date.now();
     const difference = targetDate - now;
 
     if (difference <= 0) {
@@ -18,7 +109,9 @@ function updateCountdown() {
         document.getElementById("seconds").textContent = "00";
 
         document.getElementById("countdownMessage").textContent =
-            "🎉 HAPPY NEW YEAR 2027! 🎉";
+            currentLanguage === "hi"
+                ? "🎉 नववर्ष २०२७ की हार्दिक शुभकामनाएँ! 🎉"
+                : "🎉 HAPPY NEW YEAR 2027! 🎉";
 
         return;
     }
@@ -29,15 +122,9 @@ function updateCountdown() {
     const seconds = Math.floor((difference / 1000) % 60);
 
     document.getElementById("days").textContent = days;
-
-    document.getElementById("hours").textContent =
-        String(hours).padStart(2, "0");
-
-    document.getElementById("minutes").textContent =
-        String(minutes).padStart(2, "0");
-
-    document.getElementById("seconds").textContent =
-        String(seconds).padStart(2, "0");
+    document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+    document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+    document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
 }
 
 updateCountdown();
@@ -49,28 +136,22 @@ setInterval(updateCountdown, 1000);
 // ===============================
 
 const particleContainer = document.createElement("div");
-
 particleContainer.className = "particles";
-
 document.body.appendChild(particleContainer);
 
 for (let i = 0; i < 60; i++) {
 
     const particle = document.createElement("span");
-
     particle.classList.add("particle");
 
     particle.style.left = Math.random() * 100 + "%";
     particle.style.top = Math.random() * 100 + "%";
-
-    particle.style.animationDelay =
-        Math.random() * 4 + "s";
-
-    particle.style.animationDuration =
-        (2 + Math.random() * 4) + "s";
+    particle.style.animationDelay = Math.random() * 4 + "s";
+    particle.style.animationDuration = (2 + Math.random() * 4) + "s";
 
     particleContainer.appendChild(particle);
 }
+
 
 // ===============================
 // SHARE WEBSITE
@@ -78,49 +159,60 @@ for (let i = 0; i < 60; i++) {
 
 const shareBtn = document.getElementById("shareBtn");
 
-shareBtn.addEventListener("click", async () => {
+if (shareBtn) {
 
-    const shareData = {
+    shareBtn.addEventListener("click", async function () {
 
-        title: "Happy New Year 2027",
+        const shareData = {
+            title: currentLanguage === "hi"
+                ? "नववर्ष २०२७"
+                : "Happy New Year 2027",
 
-        text: "Wishing you a wonderful Happy New Year 2027! ✨",
+            text: currentLanguage === "hi"
+                ? "आपको नववर्ष २०२७ की हार्दिक शुभकामनाएँ! ✨"
+                : "Wishing you a wonderful Happy New Year 2027! ✨",
 
-        url: window.location.href
+            url: window.location.href
+        };
 
-    };
+        try {
 
-    try {
+            if (navigator.share) {
+                await navigator.share(shareData);
+            } else {
+                await navigator.clipboard.writeText(
+                    shareData.text + "\n" + shareData.url
+                );
 
-        if (navigator.share) {
+                alert(currentLanguage === "hi"
+                    ? "वेबसाइट का पता कॉपी हो गया!"
+                    : "Website link copied!");
+            }
 
-            await navigator.share(shareData);
-
-        } else {
-
-            await navigator.clipboard.writeText(
-                shareData.text + "\n" + shareData.url
-            );
-
-            alert("Website link copied!");
-
+        } catch (error) {
+            console.log("Sharing cancelled or unavailable.");
         }
 
-    } catch (error) {
+    });
+}
 
-        console.log("Sharing cancelled or unavailable.");
 
-    }
 
-});
-
+// ===============================
 // GOLDEN FIREWORKS ANIMATION
+// INSTANT START
+// ===============================
+
 (() => {
     const canvas = document.getElementById("fireworksCanvas");
+    if (!canvas) return;
+
     const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
     let fireworks = [];
     let particles = [];
+    let lastLaunch = 0;
 
     function resizeCanvas() {
         canvas.width = window.innerWidth;
@@ -135,7 +227,7 @@ shareBtn.addEventListener("click", async () => {
             this.x = Math.random() * canvas.width;
             this.y = canvas.height;
             this.targetY = Math.random() * canvas.height * 0.5;
-            this.speed = 5;
+            this.speed = 5 + Math.random() * 2;
         }
 
         update() {
@@ -149,39 +241,44 @@ shareBtn.addEventListener("click", async () => {
         }
 
         explode() {
+            const colors = [
+                "#FFD700", "#FF1744", "#00BFFF",
+                "#39FF14", "#FF00FF", "#FF69B4",
+                "#00FFFF", "#FF8C00", "#FFFFFF"
+            ];
+
             for (let i = 0; i < 90; i++) {
                 const angle = Math.random() * Math.PI * 2;
                 const speed = Math.random() * 4 + 1;
 
-               const colors = [
-    "#FFD700",
-    "#FF1744",
-    "#00BFFF",
-    "#39FF14",
-    "#FF00FF",
-    "#FF69B4",
-    "#00FFFF",
-    "#FF8C00",
-    "#FFFFFF"
-];
-
-particles.push({
-    x: this.x,
-    y: this.y,
-    vx: Math.cos(angle) * speed,
-    vy: Math.sin(angle) * speed,
-    life: 60,
-    size: Math.random() * 3 + 1,
-    color: colors[Math.floor(Math.random() * colors.length)]
-});
+                particles.push({
+                    x: this.x,
+                    y: this.y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    life: 60,
+                    size: Math.random() * 3 + 1,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
             }
         }
     }
 
-    function animate() {
+    function launchFireworks(count = 3) {
+        for (let i = 0; i < count; i++) {
+            fireworks.push(new Firework());
+        }
+    }
+
+    function animate(timestamp) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        fireworks = fireworks.filter(firework => firework.update());
+        if (timestamp - lastLaunch > 700) {
+            launchFireworks(2);
+            lastLaunch = timestamp;
+        }
+
+        fireworks = fireworks.filter(f => f.update());
 
         particles = particles.filter(p => p.life > 0);
 
@@ -195,40 +292,34 @@ particles.push({
             ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
             ctx.globalAlpha = p.life / 60;
             ctx.fillStyle = p.color;
-            ctx.globalAlpha = 1;
             ctx.shadowBlur = 12;
-            ctx.shadowColor = "#FFD700";
+            ctx.shadowColor = p.color;
             ctx.fill();
+            ctx.globalAlpha = 1;
         });
 
         requestAnimationFrame(animate);
     }
 
-    // Multiple Fireworks Launch
-setInterval(() => {
-    const count = Math.floor(Math.random() * 3) + 3;
+    // Page load hote hi fireworks launch
+    launchFireworks(6);
+    requestAnimationFrame(animate);
 
-    for (let i = 0; i < count; i++) {
-        setTimeout(() => {
-            fireworks.push(new Firework());
-        }, i * 250);
-    }
-}, 700);
-
-    animate();
 })();
 
-// SURPRISE NEW YEAR POPUP - FIXED
+
+
+// ===============================
+// SURPRISE POPUP
+// ===============================
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const surpriseBtn = document.getElementById("surpriseBtn");
     const surprisePopup = document.getElementById("surprisePopup");
     const closeSurprise = document.getElementById("closeSurprise");
 
-    if (!surpriseBtn || !surprisePopup || !closeSurprise) {
-        console.error("Surprise Popup HTML elements not found!");
-        return;
-    }
+    if (!surpriseBtn || !surprisePopup || !closeSurprise) return;
 
     surpriseBtn.addEventListener("click", function () {
         surprisePopup.style.display = "flex";
@@ -246,7 +337,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
+
+// ===============================
 // PERSONAL NEW YEAR GREETING
+// ===============================
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const wishBtn = document.getElementById("wishBtn");
@@ -259,20 +354,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const name = visitorName.value.trim();
 
-        if (name === "") {
-            personalGreeting.textContent = "Please enter your name! 😊";
+        if (!name) {
+            personalGreeting.textContent = currentLanguage === "hi"
+                ? "कृपया अपना नाम लिखें!"
+                : "Please enter your name! 😊";
+
             return;
         }
 
-        personalGreeting.textContent =
-            "🎉 Happy New Year 2027, " + name + "! 🎉";
+        personalGreeting.textContent = currentLanguage === "hi"
+            ? "🎉 नववर्ष २०२७ की शुभकामनाएँ, " + name + "! 🎉"
+            : "🎉 Happy New Year 2027, " + name + "! 🎉";
 
     });
 
 });
 
+
 // ===============================
-// NEW YEAR GREETING MAKER - PNG
+// GREETING CARD - PNG
 // ===============================
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -285,15 +385,17 @@ document.addEventListener("DOMContentLoaded", function () {
     const downloadBtn = document.getElementById("downloadCardBtn");
     const whatsappBtn = document.getElementById("whatsappCardBtn");
 
-    if (!createBtn || !card || !downloadBtn || !whatsappBtn) return;
+    if (!createBtn || !senderInput || !receiverInput ||
+        !preview || !card || !downloadBtn || !whatsappBtn) return;
 
-    let cardBlob = null;
-
-    // PNG IMAGE CREATE
     async function generatePNG() {
 
         if (typeof html2canvas === "undefined") {
-            alert("Image library not loaded. Please refresh the website.");
+
+            alert(currentLanguage === "hi"
+                ? "तस्वीर बनाने की सुविधा उपलब्ध नहीं है। कृपया वेबसाइट दोबारा खोलें।"
+                : "Image library not loaded. Please refresh the website.");
+
             return null;
         }
 
@@ -308,20 +410,30 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // CREATE GREETING
+    // CREATE CARD
     createBtn.addEventListener("click", async function () {
 
         const sender = senderInput.value.trim();
         const receiver = receiverInput.value.trim();
 
         if (!sender || !receiver) {
-            alert("Please enter both names!");
+
+            alert(currentLanguage === "hi"
+                ? "कृपया दोनों नाम लिखें!"
+                : "Please enter both names!");
+
             return;
         }
 
+        currentSender = sender;
+        currentReceiver = receiver;
+
         document.getElementById("wishSender").textContent = sender;
+
         document.getElementById("wishReceiver").textContent =
-            "Dear " + receiver + ",";
+            currentLanguage === "hi"
+                ? "प्रिय " + receiver + ","
+                : "Dear " + receiver + ",";
 
         preview.style.display = "block";
 
@@ -331,30 +443,48 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         createBtn.disabled = true;
-        createBtn.textContent = "Creating PNG...";
+
+        createBtn.textContent = currentLanguage === "hi"
+            ? "तस्वीर बनाई जा रही है..."
+            : "Creating PNG...";
 
         try {
+
             cardBlob = await generatePNG();
 
             if (!cardBlob) {
-                alert("PNG could not be created!");
+                alert(currentLanguage === "hi"
+                    ? "तस्वीर नहीं बन पाई!"
+                    : "PNG could not be created!");
             } else {
-                alert("Your New Year PNG Card is Ready! 🎉");
+                alert(currentLanguage === "hi"
+                    ? "आपकी शुभकामना तस्वीर तैयार है! 🎉"
+                    : "Your New Year PNG Card is Ready! 🎉");
             }
 
         } catch (error) {
+
             console.error(error);
-            alert("Unable to create PNG card!");
+
+            alert(currentLanguage === "hi"
+                ? "तस्वीर बनाने में समस्या हुई!"
+                : "Unable to create PNG card!");
         }
 
         createBtn.disabled = false;
-        createBtn.textContent = "✨ Create New Year Wish";
+
+        createBtn.textContent = currentLanguage === "hi"
+            ? "✨ शुभकामना संदेश बनाएँ"
+            : "✨ Create New Year Wish";
+
     });
 
-    // DOWNLOAD PNG
+
+    // DOWNLOAD CARD
     downloadBtn.addEventListener("click", async function () {
 
         try {
+
             if (!cardBlob) {
                 cardBlob = await generatePNG();
             }
@@ -366,6 +496,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             link.href = imageURL;
             link.download = "Happy-New-Year-2027.png";
+
             document.body.appendChild(link);
             link.click();
             link.remove();
@@ -373,17 +504,28 @@ document.addEventListener("DOMContentLoaded", function () {
             setTimeout(() => URL.revokeObjectURL(imageURL), 2000);
 
         } catch (error) {
+
             console.error(error);
-            alert("PNG download failed!");
+
+            alert(currentLanguage === "hi"
+                ? "तस्वीर डाउनलोड नहीं हो पाई!"
+                : "PNG download failed!");
         }
+
     });
 
-    // SHARE ACTUAL PNG ON WHATSAPP
+
+    // WHATSAPP SHARE
     whatsappBtn.addEventListener("click", async function () {
 
         try {
+
             if (!cardBlob) {
-                alert("Please create your greeting card first!");
+
+                alert(currentLanguage === "hi"
+                    ? "पहले शुभकामना संदेश बनाएँ!"
+                    : "Please create your greeting card first!");
+
                 return;
             }
 
@@ -398,13 +540,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 await navigator.share({
                     files: [imageFile],
-                    title: "Happy New Year 2027",
-                    text: "🎉 Happy New Year 2027! 🎉"
+                    title: currentLanguage === "hi"
+                        ? "नववर्ष २०२७"
+                        : "Happy New Year 2027",
+
+                    text: currentLanguage === "hi"
+                        ? "🎉 नववर्ष २०२७ की हार्दिक शुभकामनाएँ! 🎉"
+                        : "🎉 Happy New Year 2027! 🎉"
                 });
 
             } else {
 
-                // Browser does not support image sharing
                 const imageURL = URL.createObjectURL(cardBlob);
                 const link = document.createElement("a");
 
@@ -414,96 +560,104 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 setTimeout(() => URL.revokeObjectURL(imageURL), 2000);
 
-                const message = "🎉 Happy New Year 2027! 🎉";
+                const message = currentLanguage === "hi"
+                    ? "🎉 नववर्ष २०२७ की हार्दिक शुभकामनाएँ! 🎉"
+                    : "🎉 Happy New Year 2027! 🎉";
 
                 window.open(
                     "https://wa.me/?text=" + encodeURIComponent(message),
                     "_blank"
                 );
 
-                alert("PNG downloaded! Attach this photo in WhatsApp.");
+                alert(currentLanguage === "hi"
+                    ? "तस्वीर डाउनलोड हो गई! इसे व्हाट्सऐप पर जोड़कर भेजें।"
+                    : "PNG downloaded! Attach this photo in WhatsApp.");
             }
 
         } catch (error) {
+
             if (error.name !== "AbortError") {
+
                 console.error(error);
-                alert("WhatsApp sharing failed. Please download the PNG.");
+
+                alert(currentLanguage === "hi"
+                    ? "साझा नहीं हो पाया। तस्वीर डाउनलोड करें।"
+                    : "WhatsApp sharing failed. Please download the PNG.");
             }
         }
+
     });
 
 });
 
 
+// ===============================
+// MUSIC + FIREWORKS SOUND
+// ONE PLAY / PAUSE BUTTON
+// ===============================
 
-document.addEventListener("DOMContentLoaded", function () {
-    const music = document.getElementById("celebrationMusic");
-    const musicBtn = document.getElementById("musicBtn");
+const fireworksSound = document.getElementById("celebrationMusic");
+const celebrationSong = document.getElementById("celebrationSong");
+const musicBtn = document.getElementById("musicBtn");
 
-    if (!music || !musicBtn) return;
+function updateMusicButton() {
 
-    music.volume = 0.7;
+    if (!musicBtn) return;
 
-    // Website खुलने पर music शुरू करने की कोशिश
-    music.play()
-        .then(() => {
-            musicBtn.textContent = "⏸ Pause Music";
-        })
-        .catch(() => {
-            musicBtn.textContent = "🎵 Start Music";
-        });
+    const playing = celebrationSong && !celebrationSong.paused &&
+                    fireworksSound && !fireworksSound.paused;
 
-    // Button से Music Start / Stop
-    musicBtn.addEventListener("click", async function () {
-        if (music.paused) {
-            try {
-                await music.play();
-                musicBtn.textContent = "⏸ Pause Music";
-            } catch (error) {
-                musicBtn.textContent = "🎵 Start Music";
-            }
-        } else {
-            music.pause();
-            musicBtn.textContent = "🎵 Play Music";
+    musicBtn.textContent = currentLanguage === "hi"
+        ? (playing ? "⏸ संगीत रोकें" : "🎵 संगीत चलाएँ")
+        : (playing ? "⏸ Pause Music" : "🎵 Play Music");
+}
 
-        }
-    });
+if (fireworksSound && celebrationSong && musicBtn) {
 
-});
-
-// MUSIC + FIREWORKS SOUND CONTROL
-document.addEventListener("DOMContentLoaded", function () {
-
-    const fireworksSound = document.getElementById("celebrationMusic");
-    const song = document.getElementById("celebrationSong");
-    const musicBtn = document.getElementById("musicBtn");
-
-    if (!musicBtn || !song || !fireworksSound) return;
-
-    song.volume = 0.65;
     fireworksSound.volume = 0.35;
+    celebrationSong.volume = 0.65;
 
+    // Try autoplay
+    Promise.all([
+        fireworksSound.play(),
+        celebrationSong.play()
+    ]).then(() => {
+        updateMusicButton();
+    }).catch(() => {
+        updateMusicButton();
+    });
+
+    // Single click control
     musicBtn.addEventListener("click", async function () {
 
-        if (song.paused) {
-            try {
-                await Promise.all([
-                    song.play(),
-                    fireworksSound.play()
-                ]);
+        if (celebrationSong.paused || fireworksSound.paused) {
 
-                musicBtn.textContent = "⏸ Pause Music";
+            try {
+
+                await Promise.all([
+                    fireworksSound.play(),
+                    celebrationSong.play()
+                ]);
 
             } catch (error) {
                 console.log("Audio could not start:", error);
             }
 
         } else {
-            song.pause();
+
             fireworksSound.pause();
-            musicBtn.textContent = "🎵 Play Music";
+            celebrationSong.pause();
+
         }
 
-    });
+        updateMusicButton();
 
-});
+    });
+}
+
+
+// ===============================
+// APPLY SAVED LANGUAGE
+// ===============================
+
+applyLanguage(currentLanguage);

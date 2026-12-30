@@ -14,6 +14,7 @@
 </head>
 
 <body>
+
     <canvas id="fireworksCanvas"></canvas>
     <canvas id="confettiCanvas"></canvas>
 
@@ -21,86 +22,123 @@
     <header>
         <nav class="navbar">
 
-            <div class="logo">
+            <div class="logo"
+                data-en="✨ GOLDEN 2027"
+                data-hi="✨ सुनहरा दिन">
                 ✨ GOLDEN 2027
             </div>
 
             <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#countdown">Countdown</a></li>
-                <li><a href="#wishes">Wishes</a></li>
+                <li>
+                    <a href="#home"
+                        data-en="Home"
+                        data-hi="मुख्य पृष्ठ">Home</a>
+                </li>
+
+                <li>
+                    <a href="#countdown"
+                        data-en="Countdown"
+                        data-hi="उलटी गिनती">Countdown</a>
+                </li>
+
+                <li>
+                    <a href="#wishes"
+                        data-en="Wishes"
+                        data-hi="शुभकामनाएँ">Wishes</a>
+                </li>
             </ul>
 
-            <button class="music-btn" id="musicBtn">
-    🎵 Play Music
-</button>
+            <!-- Language Button -->
+            <button class="gold-btn" id="languageBtn">
+                हिंदी
+            </button>
 
-<audio id="celebrationMusic" loop preload="auto">
-    <source src="music/celebration.mp3" type="audio/mpeg">
-</audio>
+            <button class="music-btn" id="musicBtn"
+                data-en="🎵 Play Music"
+                data-hi="🎵 संगीत चलाएँ">
+                🎵 Play Music
+            </button>
 
         </nav>
     </header>
-
 
     <!-- Main Hero Section -->
     <main>
 
         <section class="hero" id="home">
 
-            <p class="top-text">
+            <p class="top-text"
+                data-en="✦ WELCOME TO A NEW BEGINNING ✦"
+                data-hi="✦ एक नई शुरुआत में आपका स्वागत है ✦">
                 ✦ WELCOME TO A NEW BEGINNING ✦
             </p>
 
-            <h1>HAPPY NEW YEAR</h1>
+            <h1
+                data-en="HAPPY NEW YEAR"
+                data-hi="नववर्ष की हार्दिक शुभकामनाएँ">
+                HAPPY NEW YEAR
+            </h1>
 
             <h2 class="year">2027</h2>
 
             <div class="gold-line"></div>
 
-            <h3>
+            <h3
+                data-en="New Dreams • New Hopes • New Beginnings"
+                data-hi="नए सपने • नई उम्मीदें • नई शुरुआत">
                 New Dreams • New Hopes • New Beginnings
             </h3>
 
-            <p class="description">
+            <p class="description"
+                data-en="May this New Year bring happiness, success, love and endless opportunities into your life."
+                data-hi="यह नववर्ष आपके जीवन में खुशियाँ, सफलता, प्रेम और अनगिनत अवसर लेकर आए।">
                 May this New Year bring happiness, success,
                 love and endless opportunities into your life.
             </p>
 
-            <a href="#countdown" class="gold-btn">
+            <a href="#countdown" class="gold-btn"
+                data-en="Celebrate With Us ✨"
+                data-hi="हमारे साथ उत्सव मनाएँ ✨">
                 Celebrate With Us ✨
             </a>
 
         </section>
 
-
         <!-- Countdown Section -->
         <section class="countdown-section" id="countdown">
 
-            <p class="top-text">THE CELEBRATION BEGINS IN</p>
+            <p class="top-text"
+                data-en="THE CELEBRATION BEGINS IN"
+                data-hi="उत्सव शुरू होने में शेष समय">
+                THE CELEBRATION BEGINS IN
+            </p>
 
-            <h2>Countdown to 2027</h2>
+            <h2
+                data-en="Countdown to 2027"
+                data-hi="2027 के आगमन की समय">
+                Countdown to 2027
+            </h2>
 
             <div class="timer">
 
                 <div class="time-box">
                     <span id="days">00</span>
-                    <small>Days</small>
+                    <small data-en="Days" data-hi="दिन">Days</small>
                 </div>
 
                 <div class="time-box">
                     <span id="hours">00</span>
-                    <small>Hours</small>
+                    <small data-en="Hours" data-hi="घंटे">Hours</small>
                 </div>
 
                 <div class="time-box">
                     <span id="minutes">00</span>
-                    <small>Minutes</small>
+                    <small data-en="Minutes" data-hi="मिनट">Minutes</small>
                 </div>
 
                 <div class="time-box">
                     <span id="seconds">00</span>
-                    <small>Seconds</small>
+                    <small data-en="Seconds" data-hi="सेकंड">Seconds</small>
                 </div>
 
             </div>
@@ -109,25 +147,38 @@
 
         </section>
 
-
         <!-- New Year Wishes -->
         <section class="wishes-section" id="wishes">
 
-            <p class="top-text">A SPECIAL MESSAGE FOR EVERYONE</p>
+            <p class="top-text"
+                data-en="A SPECIAL MESSAGE FOR EVERYONE"
+                data-hi="सभी के लिए एक विशेष संदेश">
+                A SPECIAL MESSAGE FOR EVERYONE
+            </p>
 
-            <h2>Best Wishes For 2027</h2>
+            <h2
+                data-en="Best Wishes For 2027"
+                data-hi="2027 के लिए मंगलकामनाएँ">
+                Best Wishes For 2027
+            </h2>
 
-            <p>
+            <p
+                data-en="Forget the worries of yesterday. Welcome tomorrow with a smile, courage and a heart full of dreams."
+                data-hi="बीते कल की चिंताओं को भुलाकर मुस्कान, साहस और सपनों से भरे मन के साथ आने वाले कल का स्वागत करें।">
                 Forget the worries of yesterday.
                 Welcome tomorrow with a smile,
                 courage and a heart full of dreams.
             </p>
 
-            <h3>
+            <h3
+                data-en="✨ Wishing You A Wonderful New Year ✨"
+                data-hi="✨ आपका नववर्ष मंगलमय हो ✨">
                 ✨ Wishing You A Wonderful New Year ✨
             </h3>
 
-            <button class="gold-btn" id="shareBtn">
+            <button class="gold-btn" id="shareBtn"
+                data-en="Share Happiness ↗"
+                data-hi="खुशियाँ बाँटें ↗">
                 Share Happiness ↗
             </button>
 
@@ -135,83 +186,181 @@
 
     </main>
 
-
     <!-- Footer -->
     <footer>
 
-        <h3>✨ GOLDEN 2027 ✨</h3>
+        <h3
+            data-en="✨ GOLDEN 2027 ✨"
+            data-hi="✨ सुनहरा  2027 ✨">
+            ✨ GOLDEN 2027 ✨
+        </h3>
+        <h4>
+            हर साल आता है, हर साल जाता है; इस साल आपको वह सब मिले जो आपका दिल चाहता है—नया साल मुबारक।
+        </h4>
+        <h4>
+            
+            चूहा निकला बिल से, हैप्पी न्यू ईयर दिल से।
+        </h4>
 
-        <p>Made With ❤️ For Everyone</p>
+        <p
+            data-en="Made With ❤️ For Everyone"
+            data-hi="❤️ सभी के लिए प्यार से बनाया गया">
+            Made With ❤️ For Everyone
+        </p>
 
-        <p>© 2027 | Happy New Year Celebration</p>
+        <p
+            data-en="© 2027 | Happy New Year Celebration"
+            data-hi="© २०२७ | नववर्ष का उत्सव">
+            © 2027 | Happy New Year Celebration
+        </p>
 
     </footer>
 
-
     <!-- Background Music -->
-    <audio id="celebrationMusic" loop>
+    <audio id="celebrationMusic" loop preload="auto">
         <source src="music/celebration.mp3" type="audio/mpeg">
     </audio>
-    <audio id="celebrationSong" loop>
-    <source src="music/celebration-song.mp3" type="audio/mpeg">
-</audio>
 
-    <!-- JavaScript -->
+    <audio id="celebrationSong" loop preload="auto">
+        <source src="music/celebration-song.mp3" type="audio/mpeg">
+    </audio>
 
-<!-- Surprise New Year Wish -->
-<div class="surprise-section">
-    <h2>🎁 A Special Surprise For You</h2>
-    <button id="surpriseBtn">Open Your Surprise ✨</button>
-</div>
+    <!-- Surprise New Year Wish -->
+    <div class="surprise-section">
 
-<div id="surprisePopup" class="surprise-popup">
-    <div class="surprise-content">
-        <button id="closeSurprise" class="close-surprise">×</button>
-        <h1>🎉 Happy New Year 2027 🎉</h1>
-        <p>May your life shine with happiness, success and endless joy!</p>
-        <h2>✨ Welcome 2027 ✨</h2>
+        <h2
+            data-en="🎁 A Special Surprise For You"
+            data-hi="🎁 आपके लिए एक खास उपहार">
+            🎁 A Special Surprise For You
+        </h2>
+
+        <button id="surpriseBtn"
+            data-en="Open Your Surprise ✨"
+            data-hi="अपना उपहार खोलें ✨">
+            Open Your Surprise ✨
+        </button>
+
     </div>
-</div>
 
-<!-- NEW YEAR GREETING MAKER -->
-<section class="card-maker">
-    <h1>🎉 Create Your New Year Wish 🎉</h1>
-    <p>Send a beautiful New Year greeting to someone special!</p>
+    <div id="surprisePopup" class="surprise-popup">
 
-    <input type="text" id="senderName" placeholder="Enter Your Name">
-    <input type="text" id="receiverName" placeholder="Enter Receiver Name">
+        <div class="surprise-content">
 
-    <button id="createCardBtn">✨ Create New Year Wish</button>
+            <button id="closeSurprise" class="close-surprise">×</button>
 
-    <div id="cardPreview" style="display:none;">
-        <div class="wish-card">
-            <h2>🎆 HAPPY NEW YEAR 🎆</h2>
-            <h1>2027</h1>
-            <div class="gold-line"></div>
-            <h3 id="wishReceiver"></h3>
-            <p>
-                May this New Year bring you endless happiness,
-                success, good health and beautiful memories.
-                May all your dreams come true!
+            <h1
+                data-en="🎉 Happy New Year 2027 🎉"
+                data-hi="🎉 नववर्ष २०२७ की हार्दिक शुभकामनाएँ 🎉">
+                🎉 Happy New Year 2027 🎉
+            </h1>
+
+            <p
+                data-en="May your life shine with happiness, success and endless joy!"
+                data-hi="आपका जीवन खुशियों, सफलता और अपार आनंद से जगमगाता रहे!">
+                May your life shine with happiness, success and endless joy!
             </p>
-            <h3>✨ Best Wishes From ✨</h3>
-            <h2 id="wishSender"></h2>
-            <p class="wish-footer">🌟 Have a Wonderful 2027! 🌟</p>
+
+            <h2
+                data-en="✨ Welcome 2027 ✨"
+                data-hi="✨ स्वागत है २०२७ ✨">
+                ✨ Welcome 2027 ✨
+            </h2>
+
         </div>
 
-        <button id="downloadCardBtn">⬇️ Download Wish</button>
-        <button id="whatsappCardBtn">💚 Share on WhatsApp</button>
     </div>
-</section>
+
+    <!-- NEW YEAR GREETING MAKER -->
+    <section class="card-maker">
+
+        <h1
+            data-en="🎉 Create Your New Year Wish 🎉"
+            data-hi="🎉 नववर्ष का शुभकामना संदेश बनाएँ 🎉">
+            🎉 Create Your New Year Wish 🎉
+        </h1>
+
+        <p
+            data-en="Send a beautiful New Year greeting to someone special!"
+            data-hi="अपने किसी खास व्यक्ति को नववर्ष की सुंदर शुभकामनाएँ भेजें!">
+            Send a beautiful New Year greeting to someone special!
+        </p>
+
+        <input type="text" id="senderName"
+            data-en-placeholder="Enter Your Name"
+            data-hi-placeholder="अपना नाम लिखें"
+            placeholder="Enter Your Name">
+
+        <input type="text" id="receiverName"
+            data-en-placeholder="Enter Receiver Name"
+            data-hi-placeholder="जिसे भेजना है उनका नाम लिखें"
+            placeholder="Enter Receiver Name">
+
+        <button id="createCardBtn"
+            data-en="✨ Create New Year Wish"
+            data-hi="✨ शुभकामना संदेश बनाएँ">
+            ✨ Create New Year Wish
+        </button>
+
+        <div id="cardPreview" style="display:none;">
+
+            <div class="wish-card">
+
+                <h2
+                    data-en="🎆 HAPPY NEW YEAR 🎆"
+                    data-hi="🎆 नववर्ष की हार्दिक शुभकामनाएँ 🎆">
+                    🎆 HAPPY NEW YEAR 🎆
+                </h2>
+
+                <h1>2027</h1>
+
+                <div class="gold-line"></div>
+
+                <h3 id="wishReceiver"></h3>
+
+                <p
+                    data-en="May this New Year bring you endless happiness, success, good health and beautiful memories. May all your dreams come true!"
+                    data-hi="यह नववर्ष आपके जीवन में अपार खुशियाँ, सफलता, अच्छा स्वास्थ्य और सुंदर यादें लेकर आए। आपके सभी सपने पूरे हों!">
+                    May this New Year bring you endless happiness,
+                    success, good health and beautiful memories.
+                    May all your dreams come true!
+                </p>
+
+                <h3
+                    data-en="✨ Best Wishes From ✨"
+                    data-hi="✨ सप्रेम शुभकामनाओं सहित ✨">
+                    ✨ Best Wishes From ✨
+                </h3>
+
+                <h2 id="wishSender"></h2>
+
+                <p class="wish-footer"
+                    data-en="🌟 Have a Wonderful 2027! 🌟"
+                    data-hi="🌟 आपका 2027 खुशियों से भरा हो! 🌟">
+                    🌟 Have a Wonderful 2027! 🌟
+                </p>
+
+            </div>
+
+            <button id="downloadCardBtn"
+                data-en="⬇️ Download Wish"
+                data-hi="⬇️ शुभकामना तस्वीर सहेजें">
+                ⬇️ Download Wish
+            </button>
+
+            <button id="whatsappCardBtn"
+                data-en="💚 Share on WhatsApp"
+                data-hi="💚 व्हाट्सऐप पर भेजें">
+                💚 Share on WhatsApp
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script src="js/script.js"></script>
+
 </body>
 </html>
-    <!-- बाकी सभी HTML sections -->
-
-    <!-- Photo Card Maker का पूरा section यहाँ होना चाहिए -->
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="js/script.js"></script>
-</body>
-
-</html>
-

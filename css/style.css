@@ -722,7 +722,156 @@ footer h3 {
         font-size: 27px;
     }
 }
+/* Responsive Design - Laptop, Tablet and Mobile */
 
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+img,
+canvas,
+video {
+    max-width: 100%;
+}
+
+section {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Laptop and Desktop */
+@media screen and (min-width: 769px) {
+    .container,
+    .hero-content,
+    .countdown-container,
+    .wishes-container {
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* Mobile and Tablet */
+@media screen and (max-width: 768px) {
+
+    body {
+        font-size: 15px;
+    }
+
+    nav,
+    .navbar {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px 15px;
+    }
+
+    nav ul,
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    h1 {
+        font-size: clamp(30px, 8vw, 48px);
+        line-height: 1.2;
+        overflow-wrap: break-word;
+    }
+
+    h2 {
+        font-size: clamp(24px, 6vw, 34px);
+    }
+
+    p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    section {
+        padding: 45px 15px;
+    }
+
+    button {
+        max-width: 100%;
+        min-height: 42px;
+        cursor: pointer;
+    }
+
+    input {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #countdown,
+    .countdown {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .wish-card,
+    #cardPreview {
+        width: 100%;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    canvas {
+        max-width: 100%;
+    }
+}
+
+/* Small Mobile */
+@media screen and (max-width: 480px) {
+
+    nav,
+    .navbar {
+        padding: 10px;
+    }
+
+    nav ul,
+    .nav-links {
+        width: 100%;
+        gap: 8px;
+    }
+
+    nav a,
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    section {
+        padding: 35px 12px;
+    }
+
+    button {
+        font-size: 13px;
+        padding: 10px 15px;
+    }
+
+    .wish-card {
+        padding: 15px;
+    }
+}
 
 
 
